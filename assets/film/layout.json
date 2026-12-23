@@ -1,0 +1,48 @@
+{
+  "_": "Shared by scripts/film/build_scene.py (Blender) and assets/film/*.js (three.js). Units: cm, Z up.",
+  "film": { "pitch": 3.8, "width": 3.5, "lipX": -7.75, "endX": 25 },
+  "dock": { "x": -9.15, "y": 0.0 },
+  "camera": { "pos": [0, -10.5, 26.2], "target": [0, -0.95, 0], "fov": 28 },
+  "overview": { "pos": [0.9, -16.3, 59.8], "target": [0.9, 0.9, 0], "fov": 28 },
+  "props": {
+    "box":    { "pos": [-9.2, 6.7], "rot": 14 },
+    "tin":    { "pos": [13.0, 4.8], "rot": 0 },
+    "lid":    { "pos": [10.2, -4.8], "rot": 20 },
+    "camera": { "pos": [2.4, 8.9], "rot": 5, "tilt": 12 },
+    "loupe":  { "pos": [-14.3, 3.3], "rot": 0 }
+  },
+  "slots": [
+    { "pos": [-9.2, -7.4], "rot": 62 },
+    { "pos": [-4.9, -5.0], "rot": 40 },
+    { "pos": [4.4, -4.7], "rot": -34 },
+    { "pos": [18.3, 4.3], "rot": -16 },
+    { "pos": [-15.0, 9.0], "rot": -64 },
+    { "pos": [-18.9, 4.6], "rot": 12 },
+    { "pos": [-14.7, -6.4], "rot": -24 },
+    { "pos": [-18.8, -1.8], "rot": 28 },
+    { "pos": [0.6, -9.3], "rot": 82 },
+    { "pos": [15.2, -5.1], "rot": 28 },
+    { "pos": [8.4, -10.45], "rot": -62 },
+    { "pos": [13.0, 11.6], "rot": 66 },
+    { "pos": [19.4, 11.3], "rot": 14 },
+    { "pos": [18.6, -10.5], "rot": 58 },
+    { "pos": [-4.4, -10.6], "rot": -62 }
+  ],
+  "rolls": {
+    "san-francisco":   { "style": "grid",  "c": ["#e2a11b", "#141210", "#8e8d88"] },
+    "norcal-coast":    { "style": "band",  "c": ["#e0a21d", "#15120f", "#4a3a78"] },
+    "tahoe":           { "style": "split", "c": ["#d9d6cd", "#1f6b3a", "#16140f"] },
+    "los-angeles":     { "style": "sun",   "c": ["#e9dcc0", "#c8481f", "#1a1512"] },
+    "san-diego":       { "style": "band",  "c": ["#d8d3c6", "#123a55", "#d98a1c"] },
+    "hawaii":          { "style": "sun",   "c": ["#0f4d58", "#e8a33a", "#f0e4cb"] },
+    "vancouver-banff": { "style": "split", "c": ["#d6d9d8", "#24506e", "#14161a"] },
+    "chicago":         { "style": "grid",  "c": ["#b8322a", "#14110f", "#cfcabd"] },
+    "boston":          { "style": "band",  "c": ["#7c1f1d", "#17110f", "#d9c9a0"] },
+    "new-york":        { "style": "split", "c": ["#dcd8cc", "#17171a", "#c23a22"] },
+    "tokyo-kanto":     { "style": "sun",   "c": ["#e8e3d6", "#b52a22", "#171412"] },
+    "kyoto-nara":      { "style": "band",  "c": ["#c9552a", "#1a1310", "#e6d3ae"] },
+    "nagano":          { "style": "grid",  "c": ["#3c6b4c", "#13140f", "#c9c6b6"] },
+    "taiwan":          { "style": "sun",   "c": ["#1c4a3b", "#d2452b", "#efe4c9"] },
+    "europe":          { "style": "split", "c": ["#e3d9bf", "#6a4a86", "#191417"] }
+  }
+}

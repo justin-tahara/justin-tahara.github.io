@@ -51,7 +51,7 @@ jobs:
         with:
           node-version: "20"
       - name: html-validate
-        run: npx --yes html-validate@9 index.html 404.html archive/index.html "archive/experience/**/*.html"
+        run: npx --yes html-validate@9 index.html 404.html film/index.html archive/index.html "archive/experience/**/*.html"
 
   spa-fallback:
     name: 404 fallback in sync

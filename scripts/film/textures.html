@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<!-- Build-time helper: draws the labels and film cells the Blender still needs.
+     See scripts/film/README.md. Not linked from the site. -->
+<html lang="en"><meta charset="utf-8"><title>film textures</title><body><script type="module">
+import { canisterLabel, boxLabel, printAtlas, edgePrint } from '/assets/film/labels.js';
+import { loadRolls } from '/assets/film/data.js';
+const L = await (await fetch('/assets/film/layout.json')).json();
+const { rolls } = await loadRolls();
+const out = { box: boxLabel().toDataURL('image/png'), atlas: printAtlas().toDataURL('image/png') };
+for (const r of rolls) out[`label-${r.slug}`] = canisterLabel(r.slug, r.title, L.rolls[r.slug]).toDataURL('image/png');
+
+const roll = rolls[0], W = 1520, H = 1400, px = 400; // 400 px per cm
+const load = (src) => new Promise((ok, no) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => ok(i); i.onerror = no; i.src = src; });
+for (let k = -2; k <= 6; k++) {
+  const i = roll.start + k, p = roll.photos[i];
+  const el = document.createElement('canvas'); el.width = W; el.height = H;
+  const g = el.getContext('2d');
+  g.fillStyle = '#2a1712'; g.fillRect(0, 0, W, H);
+  const e = edgePrint(roll.title, i >= 0 ? i + 1 : null);
+  g.globalCompositeOperation = 'lighter';
+  const tint = document.createElement('canvas'); tint.width = 1024; tint.height = 128;
+  const t = tint.getContext('2d'); t.drawImage(e, 0, 0); t.globalCompositeOperation = 'multiply'; t.fillStyle = '#c87a26'; t.fillRect(0, 0, 1024, 128);
+  g.drawImage(tint, 0, 0, 1024, 64, 0, 0, W, 96); g.drawImage(tint, 0, 64, 1024, 64, 0, H - 96, W, 96);
+  g.globalCompositeOperation = 'source-over';
+  if (p) {
+    const im = await load(p.thumb), rot = im.height > im.width;
+    g.save(); g.beginPath(); g.roundRect(40, 220, 1440, 960, 12); g.clip(); g.translate(W / 2, H / 2);
+    if (rot) g.rotate(-Math.PI / 2);
+    const [bw, bh] = rot ? [960, 1440] : [1440, 960], s = Math.max(bw / im.width, bh / im.height);
+    g.drawImage(im, -im.width * s / 2, -im.height * s / 2, im.width * s, im.height * s); g.restore();
+  }
+  g.globalCompositeOperation = 'destination-out';
+  for (let h = 0; h < 8; h++) for (const y of [100, H - 212]) { g.beginPath(); g.roundRect((h + .5) * 190 - 40, y, 80, 112, 16); g.fill(); }
+  out[`cell-${k + 2}`] = el.toDataURL('image/png');
+}
+const pre = document.createElement('pre'); pre.textContent = '@@' + JSON.stringify(out) + '@@'; document.body.append(pre);
+</script></body></html>
