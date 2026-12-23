@@ -1,0 +1,81 @@
+/* The film table. Type sits on the scene like a caption on a contact sheet. */
+:root { --ink: #f2ece1; --soft: rgba(242, 236, 225, .66); --pad: clamp(20px, 5vw, 76px); --ease: cubic-bezier(.2, .7, .2, 1); }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: hidden; background: #070504; overscroll-behavior: none; }
+body { color: var(--ink); font: 300 12px/1.5 'Chivo Mono', ui-monospace, Menlo, monospace; letter-spacing: .1em; text-transform: uppercase; -webkit-font-smoothing: antialiased; }
+body::before { content: ''; position: fixed; inset: 0; background: url(/assets/film/poster.jpg) center / cover; opacity: .28; filter: blur(14px); transform: scale(1.04); transition: opacity 1.2s; }
+body.ready::before { opacity: 0; }
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#stage.hot { cursor: pointer; }
+#stage.drag { cursor: grabbing; }
+a, button { color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; text-decoration: none; background: none; border: 0; padding: 0; cursor: pointer; }
+p, h1, h2 { margin: 0; font-weight: 300; }
+i { font-style: normal; }
+:focus-visible { outline: 1px solid #ffb45c; outline-offset: 6px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.head { position: fixed; z-index: 3; inset: 0 0 auto; padding: calc(clamp(20px, 5.4vh, 56px) + env(safe-area-inset-top)) var(--pad) 0; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; transition: opacity .4s, visibility .4s; }
+.head a, .head button { pointer-events: auto; }
+.mark { font-size: 19px; letter-spacing: .2em; line-height: 1.2; }
+.mark span { display: block; margin-top: 7px; font-size: 11.5px; letter-spacing: .12em; color: var(--soft); }
+.head nav { display: flex; gap: clamp(16px, 2vw, 30px); }
+.head nav a, .head nav button { position: relative; padding: 6px 0; font-weight: 400; transition: color .25s; }
+.head nav > ::after { content: ''; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
+.head nav > :hover::after, #rollsBtn[aria-expanded=true]::after { transform: scaleX(1); }
+body[data-view=photo] .head { opacity: 0; visibility: hidden; }
+
+/* Everything that belongs to the pulled-out strip. JS sets --top / --bot to the strip's edges on screen. */
+.count, .caption, .hint, .scrub { transition: opacity .5s, transform .6s var(--ease); }
+body:not([data-view=strip]) :is(.count, .caption, .hint, .scrub) { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+.count { position: fixed; left: 0; right: 0; top: var(--top, 36vh); transform: translateY(-190%); text-align: center; font-size: 13.5px; letter-spacing: .16em; pointer-events: none; }
+.caption { position: fixed; left: 50%; top: calc(var(--bot, 58vh) + clamp(26px, 7vh, 74px)); transform: translateX(-50%); text-align: center; width: max-content; max-width: 88vw; pointer-events: none; text-shadow: 0 0 18px #070504, 0 0 6px #070504; }
+.caption h2 { font-size: clamp(17px, 1.35vw, 21px); letter-spacing: .2em; margin-right: -.2em; }
+.caption p { margin-top: 9px; min-height: 1.5em; color: var(--soft); }
+.caption a { display: inline-block; margin-top: 18px; padding: 6px 4px; font-size: 11.5px; pointer-events: auto; }
+.caption a i { display: inline-block; margin-left: 8px; transition: transform .35s var(--ease); }
+.caption a:hover i { transform: translateX(6px); }
+.swap :is(.count, .caption, .scrub) { opacity: 0; transition-duration: .2s; }
+.swap .caption { transform: translate(-50%, 8px); }
+.hint { position: fixed; left: var(--pad); bottom: calc(clamp(18px, 4.4vh, 44px) + env(safe-area-inset-bottom)); pointer-events: none; }
+.hint i { display: block; margin-top: 8px; font-size: 15px; animation: nudge 2.4s ease-in-out infinite; }
+.hint.done { opacity: 0; }
+@keyframes nudge { 50% { transform: translateY(5px); } }
+
+.scrub { position: fixed; right: 12px; top: 50%; height: min(336px, 44vh); width: 28px; margin-top: calc(min(336px, 44vh) / -2); cursor: ns-resize; touch-action: none; }
+.scrub::before { content: ''; position: absolute; left: 9px; width: 10px; inset-block: 0; background: rgba(242, 236, 225, .09); }
+.scrub i { position: absolute; left: 5px; width: 18px; height: 4px; margin-top: -2px; background: var(--ink); top: 0; }
+
+/* Labels pinned to canisters when the camera pulls back */
+.rolls button { position: fixed; left: 0; top: 0; padding: 7px 9px; font-size: 11px; white-space: nowrap; font-weight: 400; color: var(--soft); text-shadow: 0 0 8px #070504, 0 0 3px #070504; opacity: 0; transition: opacity .4s, color .2s; will-change: transform; }
+.rolls button span { opacity: .7; margin-left: 6px; }
+body:not([data-view=table]) .rolls { visibility: hidden; }
+body[data-view=table] .rolls button { opacity: 1; }
+.rolls button.on, .rolls button:hover, .rolls button[aria-current] { color: #ffd9a8; }
+
+.viewer { position: fixed; inset: 0; z-index: 4; pointer-events: none; animation: in .5s .25s both; }
+.viewer[hidden] { display: none; }
+.viewer button { position: absolute; pointer-events: auto; padding: 12px; font-weight: 400; }
+.viewer button:disabled { opacity: .25; cursor: default; }
+.v-close { right: calc(var(--pad) - 12px); top: calc(clamp(14px, 4vh, 40px) + env(safe-area-inset-top)); }
+.v-prev, .v-next { bottom: calc(clamp(10px, 2.6vh, 26px) + env(safe-area-inset-bottom)); font-size: 17px; }
+.v-prev { left: calc(var(--pad) - 12px); }
+.v-next { right: calc(var(--pad) - 12px); }
+.viewer p { position: absolute; left: 80px; right: 80px; bottom: calc(clamp(20px, 3.8vh, 38px) + env(safe-area-inset-bottom)); text-align: center; }
+@keyframes in { from { opacity: 0; } }
+
+.notice { position: fixed; inset: auto 0 12vh; text-align: center; padding: 0 24px; transition: opacity .6s; }
+body.ready .notice { opacity: 0; visibility: hidden; }
+.notice a { border-bottom: 1px solid; }
+body[data-view=failed] .notice { opacity: 1; visibility: visible; }
+body[data-view=failed]::before { opacity: .8; filter: none; transform: none; }
+body[data-view=failed] :is(#stage, #rollsBtn) { display: none; }
+
+@media (max-width: 700px) {
+  .mark { font-size: 15px; }
+  .mark span { font-size: 10px; }
+  .head nav { gap: 14px; font-size: 10.5px; letter-spacing: .06em; }
+  .head nav a:nth-of-type(n+2) { display: none; }
+  .rolls button { font-size: 10px; }
+}
+@media (max-height: 520px) { .hint, .caption p { display: none; } .caption a { margin-top: 6px; } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition-duration: .01s !important; } }

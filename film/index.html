@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The film table — Justin Tahara</title>
+<meta name="description" content="Rolls of film on a dark table. Pick one up, pull the film across the light, and look at the frames.">
+<!-- Trial page: unlisted until it graduates. Remove this line to let it be indexed. -->
+<meta name="robots" content="noindex">
+<meta property="og:title" content="The film table — Justin Tahara">
+<meta property="og:description" content="Rolls of film on a dark table. Pick one up and pull the film across the light.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://justintahara.com/film/">
+<meta property="og:image" content="https://justintahara.com/assets/film/poster.jpg">
+<link rel="canonical" href="https://justintahara.com/film/">
+<meta name="theme-color" content="#070504">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.justintahara.com">
+<link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@300;400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/film/film.css">
+<link rel="modulepreload" href="/assets/vendor/three.film.min.js">
+</head>
+<body data-view="loading">
+  <canvas id="stage" aria-hidden="true"></canvas>
+
+  <header class="head">
+    <a class="mark" href="/">Justin Tahara<span>Film photography</span></a>
+    <nav aria-label="Site">
+      <button type="button" id="rollsBtn" aria-expanded="false">Rolls</button>
+      <a href="/">Galleries</a>
+      <a href="/about">About</a>
+      <a href="https://www.instagram.com/justintahara/" rel="me">Instagram</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="sr">Justin Tahara — the film table</h1>
+    <p class="count" id="count" aria-hidden="true"></p>
+    <section class="caption" id="caption" aria-label="Current roll">
+      <h2 id="rollName">Film</h2>
+      <p id="place"></p>
+      <a id="gallery" href="/">View gallery <i aria-hidden="true">→</i></a>
+    </section>
+    <p class="hint" id="hint">Scroll to explore <i aria-hidden="true">↓</i></p>
+
+    <div class="scrub" id="scrub" role="slider" tabindex="0" aria-label="Frame" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1"><i></i></div>
+
+    <nav class="rolls" id="rolls" aria-label="Rolls of film"></nav>
+
+    <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Photograph" hidden>
+      <button type="button" class="v-close" id="vClose">Close</button>
+      <button type="button" class="v-prev" id="vPrev" aria-label="Previous frame">←</button>
+      <button type="button" class="v-next" id="vNext" aria-label="Next frame">→</button>
+      <p id="vCap"></p>
+    </div>
+
+    <p class="sr" id="live" aria-live="polite"></p>
+    <p class="notice" id="notice" role="status">Loading film</p>
+    <noscript><p class="notice">This page needs JavaScript. The <a href="/">galleries</a> have every photograph.</p></noscript>
+  </main>
+  <script type="module" src="/assets/film/film.js"></script>
+</body>
+</html>
